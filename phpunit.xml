@@ -23,9 +23,17 @@
         <env name="BCRYPT_ROUNDS" value="4"/>
         <env name="BROADCAST_CONNECTION" value="null"/>
         <env name="CACHE_STORE" value="array"/>
-        <env name="DB_CONNECTION" value="sqlite"/>
-        <env name="DB_DATABASE" value=":memory:"/>
-        <env name="DB_URL" value=""/>
+        <!--
+            Most tables in this app (mhsw, dosen, karyawan, krs, khs, ta,
+            kompre, ...) were imported directly into the dev MySQL database
+            from the legacy schema dump and have no Laravel migration file —
+            SQLite in-memory (Laravel's stock default) would be missing
+            nearly every table this app actually uses. Tests run against the
+            real `mysql` connection (same credentials as the dev .env) with
+            DatabaseTransactions (see tests/TestCase.php) so every test's
+            writes roll back automatically.
+        -->
+        <env name="DB_CONNECTION" value="mysql"/>
         <env name="MAIL_MAILER" value="array"/>
         <env name="QUEUE_CONNECTION" value="sync"/>
         <env name="SESSION_DRIVER" value="array"/>

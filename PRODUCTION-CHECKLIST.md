@@ -45,8 +45,9 @@ Re-run `config:cache`/`route:cache`/`view:cache` after every subsequent deploy �
 ## 7. Testing
 
 - A starter test suite exists under `tests/Feature/` covering the highest-risk paths from this session's own manual testing (auth, presensi gating, KRS registration guards, batch KRS, wisuda validation, mahasiswa pindahan, cross-guard authorization). Run with `php artisan test`.
-- Tests run against the **real MySQL connection** (see `phpunit.xml`), not SQLite — most tables have no migrations to run against an in-memory DB. Each test wraps its writes in a transaction (`DatabaseTransactions`) that rolls back automatically; no manual cleanup needed.
-- **This is a starting suite (~20-30 tests), not full coverage** of the ~50 features built this session. Add a test for each new feature going forward rather than treating this as a one-time catch-up.
+- Tests run against the **real MySQL connection** (see `phpunit.xml`), not SQLite — most tables have no migrations to run against an in-memory DB. Each test wraps its writes in a transaction (`DatabaseTransactions`) that rolls back automatically.
+- **Important exception**: `karyawan`, `mkpaket`, `wisudaprasyarat`, and `presensi` use the **MyISAM** storage engine (a legacy-era default), which has no transaction support at all — writes to these four tables do **not** roll back automatically. `tests/TestCase.php` compensates by deleting `TST`-prefixed rows from these tables at the start and end of every test. If a future test creates fixtures in a new MyISAM table, extend `cleanUpNonTransactionalTestData()` there rather than assuming `DatabaseTransactions` covers it — check `SELECT ENGINE FROM information_schema.TABLES` for any new table before trusting rollback for it.
+- **This is a starting suite (23 tests), not full coverage** of the ~50 features built this session. Add a test for each new feature going forward rather than treating this as a one-time catch-up.
 
 ## Known gaps not addressed in this pass
 
