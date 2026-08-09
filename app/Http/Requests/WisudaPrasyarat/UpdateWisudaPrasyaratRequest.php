@@ -1,0 +1,23 @@
+<?php
+
+namespace App\Http\Requests\WisudaPrasyarat;
+
+use Illuminate\Foundation\Http\FormRequest;
+
+class UpdateWisudaPrasyaratRequest extends FormRequest
+{
+    public function authorize(): bool
+    {
+        return true;
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    public function rules(): array
+    {
+        return [
+            'Nama' => ['required', 'string', 'max:50'],
+        ];
+    }
+}
